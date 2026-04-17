@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Number — Voice Agent Screening: Pilot Success Definition</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+      background: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* ── Typography ───────────────────────────────────────────── */
+    h1 { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.4px; }
+    h2 { font-size: 16px; font-weight: 600; color: #111827; letter-spacing: -0.2px; }
+    h3 { font-size: 13px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .subtitle {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: #6b7280; margin-top: 6px;
+    }
+    .subtitle span.sep { color: #d1d5db; }
+
+    .section-label {
+      font-size: 11px; font-weight: 600; color: #9ca3af;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    .section { margin-top: 36px; }
+    hr { border: none; border-top: 1px solid #e5e7eb; margin: 36px 0; }
+
+    /* ── Stat Grid ────────────────────────────────────────────── */
+    .stat-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .stat-grid-5 { grid-template-columns: repeat(5, 1fr); }
+    .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .stat-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .stat-value {
+      font-size: 22px; font-weight: 700;
+      color: #111827; letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px; color: #6b7280; line-height: 1.4;
+    }
+
+    .stat-card.warning .stat-value { color: #b45309; }
+    .stat-card.warning { background: #fffbeb; border-color: #fde68a; }
+    .stat-card.success .stat-value { color: #065f46; }
+    .stat-card.success { background: #ecfdf5; border-color: #a7f3d0; }
+    .stat-card.danger .stat-value { color: #991b1b; }
+    .stat-card.danger { background: #fff1f2; border-color: #fecaca; }
+
+    /* ── Funnel bar ───────────────────────────────────────────── */
+    .funnel-insight {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #0c4a6e;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .funnel-insight strong { font-weight: 600; }
+
+    /* ── Main Table ───────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: #f3f4f6;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: top;
+      color: #111827;
+      line-height: 1.45;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Area label cell */
+    td.area-cell {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      padding-top: 13px;
+    }
+
+    /* Area row tones */
+    tr.area-candidate td { background: #f0fdfa; }
+    tr.area-candidate td.area-cell { color: #0d9488; }
+
+    tr.area-efficiency td { background: #fffbeb; }
+    tr.area-efficiency td.area-cell { color: #b45309; }
+
+    tr.area-time td { background: #f5f3ff; }
+    tr.area-time td.area-cell { color: #7c3aed; }
+
+    tr.area-quality td { background: #f9fafb; }
+    tr.area-quality td.area-cell { color: #6b7280; }
+
+    /* Metric column */
+    td.metric-cell { font-weight: 500; color: #111827; }
+
+    /* Target column */
+    td.target-cell {
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    /* Benchmark column */
+    td.bench-cell { color: #4b5563; }
+
+    /* Dimmed quality rows */
+    tr.quality-dim td.target-cell { color: #9ca3af; font-weight: 400; font-style: italic; }
+
+    /* Area border accent */
+    tr.area-candidate td:first-child { border-left: 3px solid #0d9488; }
+    tr.area-efficiency td:first-child { border-left: 3px solid #d97706; }
+    tr.area-time td:first-child { border-left: 3px solid #7c3aed; }
+    tr.area-quality td:first-child { border-left: 3px solid #d1d5db; }
+
+    /* ── Legend ───────────────────────────────────────────────── */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .legend-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 12px; color: #6b7280; line-height: 1.45;
+    }
+    .legend-dot {
+      flex-shrink: 0;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-top: 3px;
+    }
+    .dot-teal { background: #0d9488; }
+    .dot-amber { background: #d97706; }
+    .dot-purple { background: #7c3aed; }
+    .dot-gray { background: #9ca3af; }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    .footer {
+      margin-top: 40px;
+      font-size: 11px;
+      color: #9ca3af;
+      line-height: 1.6;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 20px;
+    }
+
+    /* ── Logo / brand strip ───────────────────────────────────── */
+    .brand-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand-badge {
+      font-size: 11px; font-weight: 600;
+      color: #6366f1;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 4px;
+      padding: 3px 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .date-badge {
+      font-size: 11px; color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .page { padding: 24px 18px 60px; }
+      .stat-grid-4, .stat-grid-5, .stat-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .legend-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Brand Strip -->
+  <div class="brand-strip">
+    <span class="brand-badge">Phenom · Voice Agent</span>
+    <span class="date-badge">April 2026</span>
+  </div>
+
+  <!-- Header -->
+  <h1>Sleep Number — Voice Agent Screening</h1>
+  <div class="subtitle">
+    <span>Pilot Success Definition</span>
+    <span class="sep">·</span>
+    <span>Sales Associate / Sleep Expert roles</span>
+    <span class="sep">·</span>
+    <span>Baseline: 2025 application data</span>
+  </div>
+
+  <!-- Context Stats -->
+  <div class="section">
+    <div class="stat-grid stat-grid-4">
+      <div class="stat-card">
+        <div class="stat-value">17,340</div>
+        <div class="stat-label">Sales applications in 2025</div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-value">15.1%</div>
+        <div class="stat-label">Applicants actually screened</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100 / wk</div>
+        <div class="stat-label">Recruiter screen capacity (5 recruiters × 20/wk)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">9.9 days</div>
+        <div class="stat-label">Avg apply-to-offer (data-verified vs. customer's ~9 days)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- 2025 Funnel -->
+  <div class="section">
+    <div class="section-label">2025 Baseline Funnel — Sales Roles</div>
+    <div class="stat-grid stat-grid-5" style="margin-top:12px">
+      <div class="stat-card">
+        <div class="stat-value">17,340</div>
+        <div class="stat-label">Applied</div>
+      </div>
+      <div class="stat-card warning">
+        <div class="stat-value">2,617</div>
+        <div class="stat-label">Screened&nbsp;&nbsp;(15.1%)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1,370</div>
+        <div class="stat-label">Interviewed&nbsp;&nbsp;(52% of screened)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1,044</div>
+        <div class="stat-label">Offered&nbsp;&nbsp;(76% of interviewed)</div>
+      </div>
+      <div class="stat-card success">
+        <div class="stat-value">924</div>
+        <div class="stat-label">Hired&nbsp;&nbsp;(89% of offered)</div>
+      </div>
+    </div>
+
+    <div class="stat-grid stat-grid-3" style="margin-top:12px">
+      <div class="stat-card danger">
+        <div class="stat-value">13,570</div>
+        <div class="stat-label">Applicants never screened in 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4.2 days</div>
+        <div class="stat-label">Avg apply → screen</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4.1 days</div>
+        <div class="stat-label">Avg screen → HM interview</div>
+      </div>
+    </div>
+
+    <div class="funnel-insight">
+      <strong>Core opportunity:</strong> 78% of 2025 Sales applicants — 13,570 people — were never screened. At 100 screens/week across 5 recruiters,
+      they can only reach ~30% of weekly applicant volume in theory, and only 15% in practice. Voice Agent removes this ceiling entirely.
+      At current hire rates, every additional 100 candidates screened represents ~5 potential hires.
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Pilot Success Definition Table -->
+  <div class="section">
+    <h2>Pilot Success Definition</h2>
+
+    <table style="margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+      <thead>
+        <tr>
+          <th style="width:18%">Area</th>
+          <th style="width:36%">Metric</th>
+          <th style="width:18%">Pilot Target</th>
+          <th style="width:28%">Benchmark (Current State)</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- Candidate Experience -->
+        <tr class="area-candidate">
+          <td class="area-cell">Candidate Experience</td>
+          <td class="metric-cell">Screening Completion Rate</td>
+          <td class="target-cell">75%</td>
+          <td class="bench-cell">83% (phone screen show rate; those who show up complete the call)</td>
+        </tr>
+        <tr class="area-candidate">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Candidates Screened Outside Business Hours</td>
+          <td class="target-cell">30%+</td>
+          <td class="bench-cell">0% (all recruiter screens are during business hours)</td>
+        </tr>
+
+        <!-- Recruiter Efficiency -->
+        <tr class="area-efficiency">
+          <td class="area-cell">Recruiter Costs &amp; Efficiency</td>
+          <td class="metric-cell">Candidates Screened per Week</td>
+          <td class="target-cell">200+ / week</td>
+          <td class="bench-cell">~50 / week (2,617 total ÷ 52 weeks)</td>
+        </tr>
+        <tr class="area-efficiency">
+          <td class="area-cell"></td>
+          <td class="metric-cell">% of Applicants Screened</td>
+          <td class="target-cell">50%+</td>
+          <td class="bench-cell">15.1% (78% never reached any screen in 2025)</td>
+        </tr>
+        <tr class="area-efficiency">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Candidates Disqualified at Screen (automated)</td>
+          <td class="target-cell">20%+</td>
+          <td class="bench-cell">~0% automated (manual judgment only, no structured disqualification)</td>
+        </tr>
+        <tr class="area-efficiency">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Recruiter Hours Spent on Phone Screening / Week</td>
+          <td class="target-cell">&lt; 5 hrs</td>
+          <td class="bench-cell">50 hrs (5 recruiters × 20 screens × 30 min)</td>
+        </tr>
+
+        <!-- Time to Hire -->
+        <tr class="area-time">
+          <td class="area-cell">Time to Hire</td>
+          <td class="metric-cell">Time to Screen&nbsp;&nbsp;<span style="font-weight:400;color:#6b7280">(apply → screening completed)</span></td>
+          <td class="target-cell">&lt; 1 day</td>
+          <td class="bench-cell">4.2 days avg (median 3.0 days)</td>
+        </tr>
+        <tr class="area-time">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Time to Schedule Interview&nbsp;&nbsp;<span style="font-weight:400;color:#6b7280">(screen → HM interview)</span></td>
+          <td class="target-cell">2 days</td>
+          <td class="bench-cell">4.1 days avg (median 2.0 days)</td>
+        </tr>
+        <tr class="area-time">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Time to Offer&nbsp;&nbsp;<span style="font-weight:400;color:#6b7280">(apply → offer extended)</span></td>
+          <td class="target-cell">&lt; 7 days</td>
+          <td class="bench-cell">9.9 days avg (median 7.0 days)</td>
+        </tr>
+
+        <!-- Quality -->
+        <tr class="area-quality quality-dim">
+          <td class="area-cell">Quality</td>
+          <td class="metric-cell">Interview-to-Offer Ratio</td>
+          <td class="target-cell" style="color:#374151;font-weight:600">Maintain ≤ 1.5 : 1</td>
+          <td class="bench-cell">1.3 : 1 (1,370 interviewed / 1,044 offered — already highly efficient)</td>
+        </tr>
+        <tr class="area-quality quality-dim">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Offer Acceptance Rate</td>
+          <td class="target-cell">Post-pilot target</td>
+          <td class="bench-cell">88.5% (924 hired / 1,044 offered)</td>
+        </tr>
+        <tr class="area-quality quality-dim">
+          <td class="area-cell"></td>
+          <td class="metric-cell">Weekly Hires — Sales</td>
+          <td class="target-cell" style="color:#374151;font-weight:600">+20% vs. baseline</td>
+          <td class="bench-cell">~18 / week (924 hires ÷ 52 weeks)</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <hr />
+
+  <!-- Legend -->
+  <div class="section">
+    <h3>Area Legend &amp; Assumptions</h3>
+    <div class="legend-grid">
+      <div class="legend-item">
+        <div class="legend-dot dot-teal"></div>
+        <div><strong style="color:#0d9488">Candidate Experience</strong> — Completion rate target reflects async self-scheduling vs. recruiter phone call; slight drop is an acceptable tradeoff for 4× volume increase.</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot dot-amber"></div>
+        <div><strong style="color:#d97706">Recruiter Efficiency</strong> — ~40 hrs/month freed per recruiter reinvested into sourcing and pipeline building (customer estimate). 5 recruiters = 200 hrs/month returned.</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot dot-purple"></div>
+        <div><strong style="color:#7c3aed">Time to Hire</strong> — All benchmarks from Snowflake data. Customer-reported "~9 days apply-to-offer" aligns with data (9.9 days avg) — strong validation of data quality.</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot dot-gray"></div>
+        <div><strong style="color:#6b7280">Quality</strong> — Sleep Number already runs a highly efficient funnel (1.3:1 interview-to-offer vs. industry avg of 3–5:1). Pilot goal is maintaining quality at higher volume, not improving selection.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <strong>Data sources:</strong> Snowflake <code>CID.RAW_SCHEMA.RB_APPLICATIONS_DETAILS</code> (REFNUM = SNLSNHUS · JOB_CATEGORY = 'Sales' · Jan–Dec 2025 · 17,340 applications).
+    Customer inputs: 5 recruiters, 20 phone screens/week each, 30 min/screen, 15–20% no-show rate.
+    No existing Voice Agent screenings in data — this is a pre-pilot baseline.
+    Prepared by Phenom Product · April 2026.
+  </div>
+
+</div>
+</body>
+</html>
